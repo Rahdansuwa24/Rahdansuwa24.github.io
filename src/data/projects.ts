@@ -25,12 +25,14 @@ export const projects: Project[] = [
     deploymentNote: 'Live and accessible on DuckDNS network with full end-to-end reporting workflow.',
     screenshotSlots: [
       {
-        label: 'Screenshot Slot 1',
-        caption: 'Public Waste Reporting & Interactive Map Locator'
+        label: 'Reporting Waste',
+        caption: 'Public Waste Reporting & Interactive Map Locator',
+        imagePath: '/screenshots/trash-1.png'
       },
       {
-        label: 'Screenshot Slot 2',
-        caption: 'Admin Control Center, Device Blocking & Partner Dispatch'
+        label: 'Dashboard Admin & Dispatch',
+        caption: 'Admin Control Center, Device Blocking & Partner Dispatch',
+        imagePath: '/screenshots/trash-2.png'
       }
     ],
     links: [
@@ -62,12 +64,14 @@ export const projects: Project[] = [
     deploymentNote: 'Live deployment running on port 8085 with multi-role credentials.',
     screenshotSlots: [
       {
-        label: 'Screenshot Slot 1',
-        caption: 'Multi-Role Portal Dashboard & Attendance Console'
+        label: 'Konsol Multi-Role & Presensi',
+        caption: 'Multi-Role Portal Dashboard & Attendance Console',
+        imagePath: '/screenshots/eduportal-1.png'
       },
       {
-        label: 'Screenshot Slot 2',
-        caption: '6-Semester Visual Grade Analytics & AI Quiz Engine'
+        label: 'Analitik 6 Semester & AI Quiz',
+        caption: '6-Semester Visual Grade Analytics & AI Quiz Engine',
+        imagePath: '/screenshots/eduportal-2.png'
       }
     ],
     links: [
@@ -99,12 +103,14 @@ export const projects: Project[] = [
     deploymentNote: 'Live deployment running on port 8086 developed during East Java Provincial Library service.',
     screenshotSlots: [
       {
-        label: 'Screenshot Slot 1',
-        caption: 'Participant Registration & Placement Workflow'
+        label: 'Registrasi & Penempatan Magang',
+        caption: 'Participant Registration & Placement Workflow',
+        imagePath: '/screenshots/mapta-1.png'
       },
       {
-        label: 'Screenshot Slot 2',
-        caption: 'Automated Headless PDF Certificate Engine'
+        label: 'Engine Sertifikat Otomatis',
+        caption: 'Automated Headless PDF Certificate Engine',
+        imagePath: '/screenshots/mapta-2.png'
       }
     ],
     links: [
@@ -135,12 +141,14 @@ export const projects: Project[] = [
     deploymentNote: 'Intentionally unhosted publicly to safeguard proprietary test items; full codebase available on GitHub.',
     screenshotSlots: [
       {
-        label: 'Screenshot Slot 1',
-        caption: 'Timed UTBK Practice Screen with Question Navigator'
+        label: 'Antarmuka Tryout',
+        caption: 'Timed UTBK Practice Screen with Question Navigator',
+        imagePath: '/screenshots/lulusin-1.png'
       },
       {
-        label: 'Screenshot Slot 2',
-        caption: 'Real-Time Score Breakdown & Answer Diagnostics'
+        label: 'Kalkulasi Skor & Pembahasan',
+        caption: 'Real-Time Score Breakdown & Answer Diagnostics',
+        imagePath: '/screenshots/lulusin-2.png'
       }
     ],
     links: [
@@ -171,12 +179,24 @@ export const projects: Project[] = [
     deploymentNote: 'Operates inside restricted hospital clinical network at RSI Ahmad Yani to comply with medical data privacy regulations.',
     screenshotSlots: [
       {
-        label: 'Screenshot Slot 1',
-        caption: 'Orthanc PACS DICOM Routing & Anomaly Triage Console'
+        label: 'Routing DICOM Orthanc PACS',
+        caption: 'Orthanc PACS DICOM Routing & Study Lookup Console',
+        imagePath: '/screenshots/vismed-1.png'
       },
       {
-        label: 'Screenshot Slot 2',
-        caption: 'Multi-Modal Pathology Heatmap (TB, Cardiomegaly, ECG)'
+        label: 'Vismed Middleware',
+        caption: 'VisMed Medical Imaging Platform & Triage Middleware',
+        imagePath: '/screenshots/vismed-2.png'
+      },
+      {
+        label: 'DICOM Viewer (OHIF Modified)',
+        caption: 'Modified OHIF Clinical DICOM Viewer & Measurement Tools',
+        imagePath: '/screenshots/vismed-3.png'
+      },
+      {
+        label: 'Gen AI Chatbot Medical Analysis',
+        caption: 'Gen AI RAG Chatbot for Medical Images Analysis',
+        imagePath: '/screenshots/vismed-4.png'
       }
     ],
     links: [

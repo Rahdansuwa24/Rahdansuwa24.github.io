@@ -48,4 +48,24 @@ for (const file of staticFiles) {
   }
 }
 
+// 6. Sync screenshots directory from dist to root
+const distScreenshotsDir = path.join(distDir, 'screenshots');
+const rootScreenshotsDir = path.join(rootDir, 'screenshots');
+if (fs.existsSync(distScreenshotsDir)) {
+  if (!fs.existsSync(rootScreenshotsDir)) {
+    fs.mkdirSync(rootScreenshotsDir, { recursive: true });
+  }
+  const distScreenshots = fs.readdirSync(distScreenshotsDir);
+  for (const file of distScreenshots) {
+    fs.copyFileSync(path.join(distScreenshotsDir, file), path.join(rootScreenshotsDir, file));
+    console.log(`Copied screenshot: ${file}`);
+  }
+  for (const file of fs.readdirSync(rootScreenshotsDir)) {
+    if (!distScreenshots.includes(file)) {
+      fs.unlinkSync(path.join(rootScreenshotsDir, file));
+      console.log(`Removed obsolete screenshot: ${file}`);
+    }
+  }
+}
+
 console.log('Root sync complete for GitHub Pages branch deployment.');

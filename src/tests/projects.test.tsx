@@ -45,4 +45,18 @@ describe('ProjectsSection and CaseStudyModal', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+
+  it('opens ScreenshotLightboxModal when clicking a project screenshot and closes on Escape', () => {
+    render(<ProjectsSection />);
+
+    const previewBtn = screen.getByRole('button', { name: /Preview Reporting Waste for Trash Management/i });
+    fireEvent.click(previewBtn);
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeDefined();
+    expect(within(dialog).getByText(/Reporting Waste: Public Waste Reporting & Interactive Map Locator/i)).toBeDefined();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });

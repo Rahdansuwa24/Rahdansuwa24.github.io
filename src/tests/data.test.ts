@@ -1,11 +1,13 @@
 import { describe, it, expect } from 'vitest';
+import * as fs from 'fs';
+import * as path from 'path';
 import { projects } from '../data/projects';
 import { architectureTiers } from '../data/architecture';
 import { skillCategories } from '../data/skills';
 import { experiences } from '../data/experience';
 
 describe('Data Integrity & Antislop Compliance', () => {
-  it('contains all 5 key projects with required fields and screenshot placeholders', () => {
+  it('contains all 5 key projects with required fields and verified screenshot assets', () => {
     expect(projects.length).toBe(5);
     const ids = projects.map(p => p.id);
     expect(ids).toContain('mapta');
@@ -13,6 +15,8 @@ describe('Data Integrity & Antislop Compliance', () => {
     expect(ids).toContain('trash-management');
     expect(ids).toContain('vismed-pacs');
     expect(ids).toContain('eduportal');
+
+    const publicDir = path.resolve(__dirname, '../../public');
 
     for (const project of projects) {
       expect(project.title).toBeTruthy();
@@ -23,7 +27,13 @@ describe('Data Integrity & Antislop Compliance', () => {
       expect(project.tradeoffs).toBeTruthy();
       expect(project.stack.length).toBeGreaterThan(0);
       expect(project.links.length).toBeGreaterThan(0);
-      expect(project.screenshotSlots.length).toBeGreaterThanOrEqual(1);
+      expect(project.screenshotSlots.length).toBeGreaterThanOrEqual(2);
+
+      for (const slot of project.screenshotSlots) {
+        expect(slot.imagePath, `Missing imagePath on ${project.id} / ${slot.label}`).toBeTruthy();
+        const absImg = path.join(publicDir, slot.imagePath!.replace(/^\//, ''));
+        expect(fs.existsSync(absImg), `Screenshot file missing on disk: ${absImg}`).toBe(true);
+      }
     }
   });
 
